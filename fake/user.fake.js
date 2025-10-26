@@ -10,82 +10,48 @@ export default defineFakeRoute([
     url: '/api/auth/login',
     method: 'POST',
     statusCode: 200,
-    timeout: 5000,
-    response: () => ({
-      code: 200,
-      msg: '登入成功',
-      time: Date.now(),
-      data: {
-        user: {
-          id: 1,
-          account: 'test',
-        },
-        token: 'mock-jwt-token-' + Math.random().toString(36).substring(2, 15),
-      },
-    }),
-  },
-  {
-    url: '/api/auth/logout',
-    method: 'POST',
-    response: () => ({
-      code: 200,
-      msg: '登出成功',
-      time: Date.now(),
-    }),
-  },
-  {
-    url: '/api/mock/errorAPI',
-    timeout: 1000,
-    method: 'GET',
-    response: () => {
+    timeout: 2000, // 延遲幾秒
+    response: ({ body }) => {
+      // 假設帳號為 test，密碼為 123456
+      if (body.account === 'test' && body.password === '123456') {
+        return {
+          code: 1,
+          msg: '登入成功',
+          data: {
+            user: { id: 1, account: 'test' },
+            token: `mock-jwt-token-${Math.random().toString(36).substring(2, 15)}`,
+          },
+        };
+      }
       return {
-        status: 'error',
-        code: 404,
-        message: 'Not found',
+        code: 0,
+        msg: '帳號或密碼錯誤',
+        data: null,
       };
     },
   },
   {
-    url: '/api/mock/echo',
-    timeout: 1000, // 延遲1秒
+    url: '/api/auth/login401',
     method: 'POST',
-    response: ({ body }) => ({
-      code: 200,
-      msg: 'Success',
-      time: Date.now(),
-      data: body,
+    statusCode: 401,
+    response: () => ({
+      msg: 'Fail login401',
     }),
   },
   {
     url: '/api/mock/test401',
+    method: 'GET',
     statusCode: 401,
     response: () => ({
-      msg: 'Unauthorized',
-      time: Date.now(),
-    }),
-  },
-  {
-    url: '/api/mock/test403',
-    statusCode: 403,
-    response: () => ({
-      msg: 'Forbidden',
-      time: Date.now(),
+      msg: 'Unauthorized777',
     }),
   },
   {
     url: '/api/mock/test404',
+    method: 'GET',
     statusCode: 404,
     response: () => ({
-      msg: 'Not Found',
-      time: Date.now(),
-    }),
-  },
-  {
-    url: '/api/mock/test500',
-    statusCode: 500,
-    response: () => ({
-      msg: 'Internal Server Error',
-      time: Date.now(),
+      msg: 'Not Found999',
     }),
   },
 ]);

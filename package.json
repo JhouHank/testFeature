@@ -11,13 +11,15 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.16",
+    "@tanstack/vue-query": "^5.90.5",
     "@ts-rest/core": "^3.52.1",
     "@vee-validate/zod": "^4.15.1",
     "@vueuse/core": "^14.0.0",
+    "await-to-js": "^3.0.0",
     "axios": "^1.12.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "lucide-vue-next": "^0.547.0",
+    "lucide-vue-next": "^0.548.0",
     "mockjs": "^1.1.0",
     "pinia": "^3.0.3",
     "reka-ui": "^2.6.0",
@@ -45,10 +47,15 @@
     "prettier-plugin-tailwindcss": "^0.7.1",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.2",
-    "vite": "^7.1.12",
+    "vite": "npm:rolldown-vite@latest",
     "vite-plugin-fake-server": "^2.2.0",
     "vite-plugin-restart": "^1.0.0",
     "vue-eslint-parser": "^10.2.0",
-    "vue-tsc": "^3.1.1"
+    "vue-tsc": "^3.1.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "vite": "npm:rolldown-vite@latest"
+    }
   }
 }
